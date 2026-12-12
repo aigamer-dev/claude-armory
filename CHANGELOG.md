@@ -6,6 +6,8 @@ All notable changes to this collection are recorded here. The format follows [Ke
 
 ### Added
 - MIT license.
+- The **plumb** family: `plumb-codewins`, `plumb-trace`, `plumb-gate`, `plumb-sweep`, `plumb-scope`, `plumb-memory` (each 0.1.0) and the `plumb` bundle, which keep an agent on the code and out of stale notes. They are plain Node scripts with `node --test` tests and share a small local folder (`~/.claude/armory`) through a vendored `armory-bus.mjs`.
+- `shared/armory-bus.mjs`, `scripts/sync-bus.mjs` and `test/` for the shared contract.
 
 ## claude-armory
 
@@ -62,3 +64,15 @@ All notable changes to this collection are recorded here. The format follows [Ke
 
 ### [0.1.0] - 2026-11-07 to 2026-11-22
 - First release: the usage and ETA pane, task tracking (including EGM steps), a self-calibrating estimator, and the limit guard that writes an AAR and resumes after the reset, with a graceful drain, thread-aware thresholds and a trip shared across sessions.
+
+## plumb family
+
+### [0.1.0] - 2026-12-12
+- `plumb-codewins`: a SessionStart rule that the code is the source of truth and every doc/code conflict is reported.
+- `plumb-trace`: a PostToolUse logger (program name only for shell calls) that flags reads of archived or stale-tagged files and edits outside the project, plus `/plumb-trace:trace-report`.
+- `plumb-gate`: a PreToolUse hook that denies reads, searches and edits of `_archive/` files, indexed archives and files tagged `status: stale`, with shell-command parsing. Not airtight; documented.
+- `plumb-sweep`: `/plumb-sweep:sweep` scans for outdated notes, a read-only `sweep-checker` agent verifies claims, and approved files are archived with a manifest. A skill-scoped hook keeps it report-only and makes `--apply` ask.
+- `plumb-scope`: a per-project edit scope set with `/plumb-scope:scope`; edits outside ask or are denied. Covers file-editing tools, not shell commands.
+- `plumb-memory`: `/plumb-memory:prune` checks saved memory against the code and archives doubtful entries after a backup, on approval.
+- `plumb`: the bundle that installs all six.
+- Not included: the runway detour-tax estimate from trace events. It needs the runway engine and is left for a later runway release.

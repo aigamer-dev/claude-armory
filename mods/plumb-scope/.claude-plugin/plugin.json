@@ -1,0 +1,7 @@
+{
+  "name": "plumb-scope",
+  "version": "0.1.0",
+  "description": "Declare which files a task may change; edits outside that scope are stopped, and reporting that nothing needs changing is a valid result.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT"
+}

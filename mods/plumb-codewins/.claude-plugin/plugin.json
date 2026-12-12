@@ -1,0 +1,7 @@
+{
+  "name": "plumb-codewins",
+  "version": "0.1.0",
+  "description": "Tells the agent that the code is the source of truth and to report every place a doc, plan or note disagrees with it.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT"
+}

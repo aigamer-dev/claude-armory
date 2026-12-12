@@ -1,0 +1,7 @@
+{
+  "name": "plumb-gate",
+  "version": "0.1.0",
+  "description": "Blocks reads, searches and edits of archived files and files tagged stale, so old notes and plans cannot steer the agent.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT"
+}

@@ -2,6 +2,13 @@
   "name": "claude-armory",
   "owner": { "name": "aigamer-dev" },
   "plugins": [
-    { "name": "runway", "source": "./mods/runway", "description": "Usage limits, task tracker with EGM steps, self-calibrating ETA and token estimator." }
+    { "name": "runway", "source": "./mods/runway", "description": "Usage limits, task tracker with EGM steps, self-calibrating ETA and token estimator." },
+    { "name": "plumb", "source": "./mods/plumb", "description": "The whole plumb set in one install: code-wins rule, trace, gate, sweep, scope and memory." },
+    { "name": "plumb-codewins", "source": "./mods/plumb-codewins", "description": "Tells the agent the code is the source of truth and to report every place a doc disagrees with it." },
+    { "name": "plumb-trace", "source": "./mods/plumb-trace", "description": "Logs tool calls and flags likely detours; a skill prints the report." },
+    { "name": "plumb-gate", "source": "./mods/plumb-gate", "description": "Blocks reads, searches and edits of archived and stale-tagged files." },
+    { "name": "plumb-sweep", "source": "./mods/plumb-sweep", "description": "Finds outdated notes and plans, checks them with a read-only agent, archives what you approve." },
+    { "name": "plumb-scope", "source": "./mods/plumb-scope", "description": "Declare which files a task may change; edits outside are stopped." },
+    { "name": "plumb-memory", "source": "./mods/plumb-memory", "description": "Checks saved project memory against the code and archives doubtful entries with approval." }
   ]
 }

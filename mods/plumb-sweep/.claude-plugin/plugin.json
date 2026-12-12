@@ -1,0 +1,7 @@
+{
+  "name": "plumb-sweep",
+  "version": "0.1.0",
+  "description": "Finds outdated notes and plans, checks them against the code and git history with a read-only checker agent, reports, and archives only what you approve.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT"
+}
