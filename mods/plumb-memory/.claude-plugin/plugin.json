@@ -1,0 +1,7 @@
+{
+  "name": "plumb-memory",
+  "version": "0.1.0",
+  "description": "Checks Claude's saved project memory against the code, and archives doubtful entries (with a backup) only when you approve.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT"
+}
