@@ -15,6 +15,13 @@ claude-armory is a collection of small, focused extensions for [Claude Code](htt
 | Extension | Type | What it gives you |
 |---|---|---|
 | [**runway**](mods/runway) | Mod, skill, hooks | See your 5-hour and weekly limits live, get a self-calibrating ETA for your tasks, and let a limit guard pause and resume your work safely when the window runs out |
+| [**plumb**](mods/plumb) | Bundle | The six plumb plugins below in one install |
+| [plumb-codewins](mods/plumb-codewins) | Hook (rule) | The code is the source of truth; the agent reports every doc that disagrees with it |
+| [plumb-trace](mods/plumb-trace) | Hook, skill | Logs tool calls, flags likely detours, prints a session report |
+| [plumb-gate](mods/plumb-gate) | Hook | Blocks reads, searches and edits of archived and stale-tagged files |
+| [plumb-sweep](mods/plumb-sweep) | Skill, agent, hook | Finds outdated notes, checks them against the code, archives what you approve |
+| [plumb-scope](mods/plumb-scope) | Hook, skill | Stops edits outside the files you declared; "do nothing" is a valid result |
+| [plumb-memory](mods/plumb-memory) | Skill, hook | Checks saved project memory against the code, archives doubtful entries on approval |
 
 More extensions are added over time. Each lives in its own folder under [`mods/`](mods).
 

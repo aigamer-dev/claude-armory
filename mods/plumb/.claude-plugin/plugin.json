@@ -1,0 +1,8 @@
+{
+  "name": "plumb",
+  "version": "0.1.0",
+  "description": "The whole plumb set in one install: code-wins rule, trace, gate, sweep, scope and memory.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT",
+  "dependencies": ["plumb-codewins", "plumb-trace", "plumb-gate", "plumb-sweep", "plumb-scope", "plumb-memory"]
+}

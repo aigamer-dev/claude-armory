@@ -128,7 +128,9 @@ export function plan(memDir, names, { date = new Date().toISOString().slice(0, 1
     else if (!fs.existsSync(path.join(memDir, f))) refused.push({ file: n, why: 'does not exist' })
     else moves.push({ file: f, from: path.join(memDir, f), to: path.join(memDir, '_archive', date, f) })
   }
-  return { moves, refused, backup: path.join(path.dirname(memDir), `memory-backup-${date}`) }
+  let backup = path.join(path.dirname(memDir), `memory-backup-${date}`)
+  for (let n = 2; fs.existsSync(backup); n++) backup = path.join(path.dirname(memDir), `memory-backup-${date}-${n}`)
+  return { moves, refused, backup }
 }
 
 /** Back up the folder, move the files, drop their lines from the index (kept in the manifest). */

@@ -9,7 +9,8 @@ import { decide } from '../skills/prune/guard-lib.mjs'
 import { apply, audit, claimsOf, memoryDirFor, parseEntry, plan } from '../skills/prune/memory-lib.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'mem-'))
+// a folder inside a fresh parent, because the backup is made beside the memory folder
+const tmp = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mem-')), 'memory')
 const put = (base, rel, text = 'x') => {
   const f = path.join(base, rel)
   fs.mkdirSync(path.dirname(f), { recursive: true })
@@ -37,7 +38,7 @@ test('claimsOf keeps project paths and code identifiers, and skips urls, command
 })
 
 function fixture() {
-  const proj = tmp()
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'proj-'))
   put(proj, 'src/live.ts', 'export const KEEP_ME = 1')
   const mem = tmp()
   put(mem, 'MEMORY.md', '- [Live](live.md) — ok\n- [Gone](gone.md) — dead\n- [Dangling](missing.md) — no file\n')
@@ -86,7 +87,7 @@ test('apply backs up the folder, moves the entry, trims the index, and writes a 
   const manifest = fs.readFileSync(path.join(mem, '_archive/2026-03-03/MANIFEST.md'), 'utf8')
   assert.match(manifest, /Reason: stale/)
   assert.match(manifest, /\[Gone\]\(gone\.md\)/)
-  assert.throws(() => apply(mem, plan(mem, ['live.md'], { date: '2026-03-03' })), /backup folder exists/)
+  assert.match(plan(mem, ['live.md'], { date: '2026-03-03' }).backup, /memory-backup-2026-03-03-2$/, 'a second run the same day gets its own backup')
 })
 
 test('the scripts: audit prints JSON; archive is a dry run until --apply', () => {

@@ -16,7 +16,7 @@ mods/<name>/
 README.md  CHANGELOG.md  CONTRIBUTING.md  SECURITY.md  AGENTS.md  CLAUDE.md
 ```
 
-Today there is one extension, `runway` (usage limits, ETA and the limit guard).
+`runway` (usage limits, ETA and the limit guard) is a mod written in TypeScript/TSX. The `plumb-*` extensions and the `plumb` bundle are plain Node ESM scripts (`.mjs`, no build step, no dependencies) with `node --test` tests; they share `shared/armory-bus.mjs`, vendored into each plugin's `hooks/` by `node scripts/sync-bus.mjs`.
 
 ## Rules you must follow
 
@@ -30,8 +30,11 @@ Today there is one extension, `runway` (usage limits, ETA and the limit guard).
 ## Commands
 
 ```bash
-claude plugin test mods/runway                          # plugin tests
-python3 mods/runway/skills/runway-setup/test_setup.py  # setup script tests
+claude plugin test mods/runway                          # runway plugin tests
+python3 mods/runway/skills/runway-setup/test_setup.py  # runway setup script tests
+node --test "test/*.test.mjs" "mods/plumb-*/test/*.test.mjs"  # shared bus and plumb tests
+node scripts/sync-bus.mjs                               # after editing shared/armory-bus.mjs
+claude plugin validate mods/<name>                      # manifest check for any extension
 ```
 
 Run the tests for any extension you touch, and make them pass before you open a pull request.
