@@ -1,0 +1,7 @@
+{
+  "name": "plumb-trace",
+  "version": "0.1.0",
+  "description": "Logs each tool call and flags likely detours (reads of archived or stale-tagged files, edits outside the project); a skill prints the session report.",
+  "author": { "name": "aigamer-dev" },
+  "license": "MIT"
+}
